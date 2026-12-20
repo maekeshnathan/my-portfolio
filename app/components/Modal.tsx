@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { useLanguage } from "../i18n/LanguageContext";
 import { IconClose } from "./Icons";
 
 interface ModalProps {
@@ -11,6 +12,8 @@ interface ModalProps {
 }
 
 export default function Modal({ isOpen, onClose, title, children }: ModalProps) {
+  const { t } = useLanguage();
+
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -28,7 +31,7 @@ export default function Modal({ isOpen, onClose, title, children }: ModalProps) 
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label={title || "Detail modal"}
+      aria-label={title || t.modal.defaultAriaLabel}
     >
       <div
         className="relative w-full max-w-3xl max-h-[88vh] bg-white text-[#333333] shadow-2xl overflow-hidden flex flex-col animate-modal-in"
@@ -37,7 +40,7 @@ export default function Modal({ isOpen, onClose, title, children }: ModalProps) 
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close modal"
+          aria-label={t.modal.closeAriaLabel}
           className="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center border border-[#333333]/20 bg-white text-[#333333] hover:bg-[#333333] hover:text-white transition-colors cursor-pointer"
         >
           <IconClose className="w-5 h-5" />

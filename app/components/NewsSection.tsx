@@ -2,26 +2,28 @@
 
 import Image from "next/image";
 import React, { useState } from "react";
-import { INSIGHTS_ARTICLES, InsightArticle } from "../data/portfolioData";
+import { useLanguage } from "../i18n/LanguageContext";
 import { IconArrowRight, IconCheck } from "./Icons";
 import Modal from "./Modal";
 import SectionTitle from "./SectionTitle";
 
 export default function NewsSection() {
-  const [selectedArticle, setSelectedArticle] = useState<InsightArticle | null>(null);
+  const { t, content } = useLanguage();
+  const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null);
+
+  const selectedArticle = selectedArticleId
+    ? content.insightsArticles.find((a) => a.id === selectedArticleId) ?? null
+    : null;
 
   return (
     <section className="py-12 sm:py-16 px-6 sm:px-12 lg:px-16">
-      <SectionTitle
-        title="Architecture Notes"
-        subtitle="Engineering insights on modular Android scaling, Jetpack Security, experimentation, and agentic AI workflows"
-      />
+      <SectionTitle title={t.news.title} subtitle={t.news.subtitle} />
 
       <div className="space-y-6">
-        {INSIGHTS_ARTICLES.map((article, index) => (
+        {content.insightsArticles.map((article, index) => (
           <article
             key={article.id}
-            onClick={() => setSelectedArticle(article)}
+            onClick={() => setSelectedArticleId(article.id)}
             className="group bg-white border border-black/[0.06] p-5 sm:p-6 cursor-pointer hover:border-[#333333]/40 transition-all flex flex-col sm:flex-row gap-6 items-start sm:items-center"
           >
             <div className="relative w-full sm:w-44 h-36 sm:h-28 shrink-0 overflow-hidden bg-[#1e1e22]">
@@ -57,7 +59,7 @@ export default function NewsSection() {
               </p>
 
               <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-heading font-semibold text-[#333333] group-hover:translate-x-1 transition-transform">
-                Read Note <IconArrowRight className="w-3.5 h-3.5" />
+                {t.news.readNoteCta} <IconArrowRight className="w-3.5 h-3.5" />
               </span>
             </div>
           </article>
@@ -67,7 +69,7 @@ export default function NewsSection() {
       {/* Article Reader Modal */}
       <Modal
         isOpen={Boolean(selectedArticle)}
-        onClose={() => setSelectedArticle(null)}
+        onClose={() => setSelectedArticleId(null)}
         title={selectedArticle?.title}
       >
         {selectedArticle && (
@@ -104,7 +106,7 @@ export default function NewsSection() {
 
             <div className="bg-[#F6FBFF] border border-black/[0.08] p-5">
               <h4 className="font-heading text-xs font-bold uppercase tracking-widest text-[#333333] mb-3">
-                Architectural Takeaways
+                {t.news.takeawaysTitle}
               </h4>
               <ul className="space-y-2">
                 {selectedArticle.keyTakeaways.map((item) => (

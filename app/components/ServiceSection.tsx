@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { SERVICES_LIST, ServiceItem } from "../data/portfolioData";
+import { ServiceItem } from "../data/portfolioData";
+import { useLanguage } from "../i18n/LanguageContext";
 import {
   IconAI,
   IconAndroid,
@@ -33,20 +34,22 @@ function ServiceIcon({ type }: { type: ServiceItem["icon"] }) {
 }
 
 export default function ServiceSection() {
-  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
+  const { t, content } = useLanguage();
+  const [selectedServiceNumber, setSelectedServiceNumber] = useState<string | null>(null);
+
+  const selectedService = selectedServiceNumber
+    ? content.servicesList.find((s) => s.number === selectedServiceNumber) ?? null
+    : null;
 
   return (
     <section className="py-12 sm:py-16 px-6 sm:px-12 lg:px-16">
-      <SectionTitle
-        title="Services"
-        subtitle="Mobile architecture leadership, native Android engineering, cloud integration, and AI-accelerated delivery"
-      />
+      <SectionTitle title={t.services.title} subtitle={t.services.subtitle} />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {SERVICES_LIST.map((service) => (
+        {content.servicesList.map((service) => (
           <div
             key={service.number}
-            onClick={() => setSelectedService(service)}
+            onClick={() => setSelectedServiceNumber(service.number)}
             className="group bg-white border border-black/[0.06] p-7 sm:p-8 cursor-pointer hover:border-[#333333] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between"
           >
             <div>
@@ -72,7 +75,8 @@ export default function ServiceSection() {
                 {service.technologies.slice(0, 2).join(" · ")}
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs font-heading font-semibold text-[#333333] group-hover:translate-x-1 transition-transform">
-                Read More <IconArrowRight className="w-3.5 h-3.5" />
+                {t.services.readMoreCta}{" "}
+                <IconArrowRight className="w-3.5 h-3.5" />
               </span>
             </div>
           </div>
@@ -82,7 +86,7 @@ export default function ServiceSection() {
       {/* Cavani Service Detail Modal */}
       <Modal
         isOpen={Boolean(selectedService)}
-        onClose={() => setSelectedService(null)}
+        onClose={() => setSelectedServiceNumber(null)}
         title={selectedService?.title}
       >
         {selectedService && (
@@ -93,7 +97,7 @@ export default function ServiceSection() {
               </div>
               <div>
                 <span className="text-xs font-heading uppercase tracking-[0.2em] text-[#7D7789]">
-                  Capability {selectedService.number}
+                  {t.services.capabilityPrefix} {selectedService.number}
                 </span>
                 <h3 className="font-heading text-2xl font-bold text-[#333333] mt-0.5">
                   {selectedService.title}
@@ -107,7 +111,7 @@ export default function ServiceSection() {
 
             <div>
               <h4 className="font-heading text-xs font-bold uppercase tracking-widest text-[#333333] mb-3">
-                Key Deliverables
+                {t.services.deliverablesTitle}
               </h4>
               <ul className="space-y-2.5">
                 {selectedService.deliverables.map((item) => (
@@ -121,7 +125,7 @@ export default function ServiceSection() {
 
             <div className="pt-4 border-t border-black/10">
               <h4 className="font-heading text-xs font-bold uppercase tracking-widest text-[#333333] mb-2.5">
-                Core Technologies &amp; Standards
+                {t.services.technologiesTitle}
               </h4>
               <div className="flex flex-wrap gap-2">
                 {selectedService.technologies.map((tech) => (

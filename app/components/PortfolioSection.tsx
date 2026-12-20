@@ -2,48 +2,48 @@
 
 import Image from "next/image";
 import React, { useState } from "react";
-import {
-  PORTFOLIO_CATEGORIES,
-  PORTFOLIO_PROJECTS,
-  PortfolioCategory,
-  PortfolioProject,
-} from "../data/portfolioData";
+import { PortfolioCategoryId } from "../data/portfolioData";
+import { useLanguage } from "../i18n/LanguageContext";
 import { IconArrowRight, IconCheck } from "./Icons";
 import Modal from "./Modal";
 import SectionTitle from "./SectionTitle";
 
 export default function PortfolioSection() {
-  const [selectedCategory, setSelectedCategory] = useState<PortfolioCategory>("All");
-  const [activeProject, setActiveProject] = useState<PortfolioProject | null>(null);
+  const { t, content } = useLanguage();
+  const { portfolioCategories, portfolioProjects } = content;
+  const [selectedCategoryId, setSelectedCategoryId] =
+    useState<PortfolioCategoryId>("all");
+  const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
 
   const filteredProjects =
-    selectedCategory === "All"
-      ? PORTFOLIO_PROJECTS
-      : PORTFOLIO_PROJECTS.filter((p) => p.category === selectedCategory);
+    selectedCategoryId === "all"
+      ? portfolioProjects
+      : portfolioProjects.filter((p) => p.categoryId === selectedCategoryId);
+
+  const activeProject = activeProjectId
+    ? portfolioProjects.find((p) => p.id === activeProjectId) ?? null
+    : null;
 
   return (
     <section className="py-12 sm:py-16 px-6 sm:px-12 lg:px-16">
-      <SectionTitle
-        title="Architecture & Work"
-        subtitle="Selected mobile systems, modular migrations, BLE/C++ bridges, and cloud-backed engineering case studies"
-      />
+      <SectionTitle title={t.portfolio.title} subtitle={t.portfolio.subtitle} />
 
       {/* Cavani Filter Tabs */}
       <div className="flex flex-wrap gap-2 mb-9">
-        {PORTFOLIO_CATEGORIES.map((category) => {
-          const active = selectedCategory === category;
+        {portfolioCategories.map((category) => {
+          const active = selectedCategoryId === category.id;
           return (
             <button
-              key={category}
+              key={category.id}
               type="button"
-              onClick={() => setSelectedCategory(category)}
+              onClick={() => setSelectedCategoryId(category.id)}
               className={`px-4 py-2 text-xs sm:text-sm font-heading font-medium transition-all cursor-pointer ${
                 active
                   ? "bg-[#333333] text-white"
                   : "bg-white text-[#7D7789] border border-black/[0.08] hover:text-[#333333] hover:border-[#333333]/40"
               }`}
             >
-              {category}
+              {category.label}
             </button>
           );
         })}
@@ -54,7 +54,7 @@ export default function PortfolioSection() {
         {filteredProjects.map((project) => (
           <article
             key={project.id}
-            onClick={() => setActiveProject(project)}
+            onClick={() => setActiveProjectId(project.id)}
             className="group bg-white border border-black/[0.06] overflow-hidden cursor-pointer hover:border-[#333333]/40 transition-all duration-300 flex flex-col"
           >
             <div className="relative h-52 overflow-hidden bg-[#1e1e22]">
@@ -96,7 +96,8 @@ export default function PortfolioSection() {
                   ))}
                 </div>
                 <span className="inline-flex items-center gap-1 text-xs font-heading font-semibold text-[#333333] shrink-0 group-hover:translate-x-1 transition-transform">
-                  Blueprint <IconArrowRight className="w-3.5 h-3.5" />
+                  {t.portfolio.blueprintCta}{" "}
+                  <IconArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>
             </div>
@@ -107,7 +108,7 @@ export default function PortfolioSection() {
       {/* Case Study Blueprint Modal */}
       <Modal
         isOpen={Boolean(activeProject)}
-        onClose={() => setActiveProject(null)}
+        onClose={() => setActiveProjectId(null)}
         title={activeProject?.title}
       >
         {activeProject && (
@@ -137,7 +138,7 @@ export default function PortfolioSection() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="bg-[#F6FBFF] border border-black/[0.06] p-4">
                 <h4 className="font-heading text-xs font-bold uppercase tracking-widest text-[#333333] mb-2">
-                  Challenge
+                  {t.portfolio.challengeTitle}
                 </h4>
                 <p className="text-sm text-[#7D7789] leading-relaxed">
                   {activeProject.problem}
@@ -145,7 +146,7 @@ export default function PortfolioSection() {
               </div>
               <div className="bg-[#F6FBFF] border border-black/[0.06] p-4">
                 <h4 className="font-heading text-xs font-bold uppercase tracking-widest text-[#333333] mb-2">
-                  Architectural Solution
+                  {t.portfolio.solutionTitle}
                 </h4>
                 <p className="text-sm text-[#7D7789] leading-relaxed">
                   {activeProject.architectureSolution}
@@ -156,7 +157,7 @@ export default function PortfolioSection() {
             {/* Layered Architecture Blueprint */}
             <div>
               <h4 className="font-heading text-xs font-bold uppercase tracking-widest text-[#333333] mb-3">
-                System Layer Breakdown
+                {t.portfolio.layersTitle}
               </h4>
               <div className="space-y-2.5">
                 {activeProject.layers.map((item, idx) => (
@@ -175,7 +176,7 @@ export default function PortfolioSection() {
 
             <div>
               <h4 className="font-heading text-xs font-bold uppercase tracking-widest text-[#333333] mb-3">
-                Measurable Impact
+                {t.portfolio.impactTitle}
               </h4>
               <ul className="space-y-2">
                 {activeProject.outcomes.map((outcome) => (
@@ -189,7 +190,7 @@ export default function PortfolioSection() {
 
             <div className="pt-4 border-t border-black/[0.08]">
               <h4 className="font-heading text-xs font-bold uppercase tracking-widest text-[#333333] mb-2.5">
-                Technologies Applied
+                {t.portfolio.technologiesTitle}
               </h4>
               <div className="flex flex-wrap gap-2">
                 {activeProject.stack.map((tech) => (

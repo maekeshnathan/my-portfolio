@@ -1,17 +1,19 @@
 "use client";
 
 import React, { useState } from "react";
-import {
-  COMPETENCY_RINGS,
-  EDUCATION_TIMELINE,
-  EXPERIENCE_TIMELINE,
-  PROFILE,
-  SKILL_BARS,
-  SKILL_CATEGORIES,
-} from "../data/portfolioData";
+import { useLanguage } from "../i18n/LanguageContext";
 import SectionTitle from "./SectionTitle";
 
 export default function AboutSection() {
+  const { t, content } = useLanguage();
+  const {
+    profile,
+    skillBars,
+    competencyRings,
+    skillCategories,
+    experienceTimeline,
+    educationTimeline,
+  } = content;
   const [expandedRoleIndex, setExpandedRoleIndex] = useState<number>(0);
 
   return (
@@ -19,20 +21,20 @@ export default function AboutSection() {
       {/* 1. Biography & Quick Info */}
       <div>
         <SectionTitle
-          title="About Me"
-          subtitle="Senior Android Engineer · Mobile Architect · Android Full-Stack"
+          title={t.about.title}
+          subtitle={t.about.subtitle}
         />
 
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
           <div className="xl:col-span-7 space-y-4 text-[15px] leading-[1.85] text-[#7D7789]">
-            {PROFILE.bioParagraphs.map((para, idx) => (
+            {profile.bioParagraphs.map((para, idx) => (
               <p key={idx}>{para}</p>
             ))}
           </div>
 
           <div className="xl:col-span-5 bg-white border border-black/[0.06] p-6">
             <ul className="space-y-3 text-sm">
-              {PROFILE.quickInfo.map((info) => (
+              {profile.quickInfo.map((info) => (
                 <li
                   key={info.label}
                   className="flex items-start justify-between gap-4 border-b border-black/[0.05] pb-2.5 last:border-b-0 last:pb-0"
@@ -53,9 +55,9 @@ export default function AboutSection() {
       {/* 2. Engineering Depth: Progress Bars + Competency Rings */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-12">
         <div>
-          <SectionTitle title="Core Stack" />
+          <SectionTitle title={t.about.coreStackTitle} />
           <div className="space-y-6">
-            {SKILL_BARS.map((skill) => (
+            {skillBars.map((skill) => (
               <div key={skill.name}>
                 <div className="flex items-baseline justify-between gap-2 mb-1.5">
                   <span className="font-heading text-sm font-semibold text-[#333333]">
@@ -78,9 +80,9 @@ export default function AboutSection() {
         </div>
 
         <div>
-          <SectionTitle title="Architecture Pillars" />
+          <SectionTitle title={t.about.architecturePillarsTitle} />
           <div className="grid grid-cols-2 gap-5">
-            {COMPETENCY_RINGS.map((ring) => {
+            {competencyRings.map((ring) => {
               const radius = 38;
               const circumference = 2 * Math.PI * radius;
               const offset = circumference - (ring.percentage / 100) * circumference;
@@ -130,11 +132,11 @@ export default function AboutSection() {
       {/* 3. Full Technical Matrix from CV */}
       <div>
         <SectionTitle
-          title="Technical Matrix"
-          subtitle="Complete toolkit across mobile platforms, architecture, cloud backends, testing, and AI workflows"
+          title={t.about.technicalMatrixTitle}
+          subtitle={t.about.technicalMatrixSubtitle}
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-          {SKILL_CATEGORIES.map((group) => (
+          {skillCategories.map((group) => (
             <div
               key={group.category}
               className="bg-white border border-black/[0.06] p-5 hover:border-[#333333]/35 transition-colors"
@@ -161,14 +163,14 @@ export default function AboutSection() {
       <div className="bg-white border border-black/[0.06] p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <h3 className="font-heading text-sm font-bold uppercase tracking-[0.22em] text-[#333333]">
-            AI / LLM &amp; Modern Engineering
+            {t.about.aiTitle}
           </h3>
           <span className="text-xs font-heading uppercase tracking-wider px-3 py-1 bg-[#333333] text-white">
-            Agentic Dev Workflows
+            {t.about.aiBadge}
           </span>
         </div>
         <ul className="space-y-2.5 text-sm text-[#7D7789] leading-relaxed">
-          {PROFILE.aiModernEngineering.map((line, i) => (
+          {profile.aiModernEngineering.map((line, i) => (
             <li key={i} className="flex items-start gap-3">
               <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#333333] shrink-0" />
               <span>{line}</span>
@@ -181,9 +183,9 @@ export default function AboutSection() {
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-12">
         {/* Experience Timeline */}
         <div className="xl:col-span-7">
-          <SectionTitle title="Experience" />
+          <SectionTitle title={t.about.experienceTitle} />
           <div className="relative pl-6 border-l border-black/15 space-y-8">
-            {EXPERIENCE_TIMELINE.map((exp, idx) => {
+            {experienceTimeline.map((exp, idx) => {
               const isExpanded = expandedRoleIndex === idx;
               return (
                 <div key={`${exp.company}-${exp.period}`} className="relative">
@@ -208,7 +210,7 @@ export default function AboutSection() {
                         <p className="text-sm font-medium text-[#7D7789]">{exp.role}</p>
                       </div>
                       <span className="text-xs font-heading text-[#7D7789] shrink-0 pt-1">
-                        {isExpanded ? "− Less" : "+ Details"}
+                        {isExpanded ? t.about.lessLabel : t.about.detailsLabel}
                       </span>
                     </div>
                   </button>
@@ -244,9 +246,9 @@ export default function AboutSection() {
         {/* Education, Certifications & Additional Info */}
         <div className="xl:col-span-5 space-y-12">
           <div>
-            <SectionTitle title="Education" />
+            <SectionTitle title={t.about.educationTitle} />
             <div className="relative pl-6 border-l border-black/15 space-y-7">
-              {EDUCATION_TIMELINE.map((edu) => (
+              {educationTimeline.map((edu) => (
                 <div key={edu.degree} className="relative">
                   <span className="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full border-2 border-[#333333] bg-[#F6FBFF]" />
                   <span className="inline-block text-xs font-heading font-medium px-3 py-1 bg-black/[0.05] text-[#333333] mb-2">
@@ -262,9 +264,9 @@ export default function AboutSection() {
           </div>
 
           <div>
-            <SectionTitle title="Certifications" />
+            <SectionTitle title={t.about.certificationsTitle} />
             <div className="bg-white border border-black/[0.06] p-5 space-y-2.5">
-              {PROFILE.certifications.map((cert) => (
+              {profile.certifications.map((cert) => (
                 <div
                   key={cert}
                   className="flex items-start gap-2.5 text-sm text-[#333333]"
@@ -277,9 +279,9 @@ export default function AboutSection() {
           </div>
 
           <div>
-            <SectionTitle title="Global Readiness" />
+            <SectionTitle title={t.about.globalReadinessTitle} />
             <div className="bg-white border border-black/[0.06] p-5 space-y-2.5">
-              {PROFILE.additionalInfo.map((info) => (
+              {profile.additionalInfo.map((info) => (
                 <div
                   key={info}
                   className="flex items-start gap-2.5 text-sm text-[#7D7789]"

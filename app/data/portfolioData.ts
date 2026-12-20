@@ -1,3 +1,6 @@
+import type { Language } from "../i18n/translations";
+import { FRENCH_PORTFOLIO_CONTENT } from "./portfolioDataFr";
+
 export type SectionId =
   | "home"
   | "about"
@@ -42,17 +45,23 @@ export interface SkillCategory {
   items: string[];
 }
 
-export type PortfolioCategory =
-  | "All"
-  | "Architecture"
-  | "Android & Compose"
-  | "IoT / BLE & C++"
-  | "Full-Stack & AI";
+export type PortfolioCategoryId =
+  | "all"
+  | "architecture"
+  | "android"
+  | "iot"
+  | "fullstack";
+
+export interface PortfolioCategoryOption {
+  id: PortfolioCategoryId;
+  label: string;
+}
 
 export interface PortfolioProject {
   id: string;
   title: string;
-  category: Exclude<PortfolioCategory, "All">;
+  categoryId: Exclude<PortfolioCategoryId, "all">;
+  category: string;
   clientContext: string;
   year: string;
   image: string;
@@ -87,6 +96,41 @@ export interface InsightArticle {
   excerpt: string;
   content: string[];
   keyTakeaways: string[];
+}
+
+export interface ProfileData {
+  brandShort: string;
+  firstName: string;
+  lastName: string;
+  fullName: string;
+  headlineRoles: string[];
+  tagline: string;
+  location: string;
+  phone: string;
+  email: string;
+  experienceYears: string;
+  architectureYears: string;
+  visaStatus: string;
+  languagesSpoken: string;
+  bioParagraphs: string[];
+  quickInfo: { label: string; value: string }[];
+  aiModernEngineering: string[];
+  certifications: string[];
+  additionalInfo: string[];
+}
+
+export interface PortfolioContent {
+  navItems: NavItem[];
+  profile: ProfileData;
+  skillBars: SkillBar[];
+  competencyRings: CompetencyRing[];
+  skillCategories: SkillCategory[];
+  experienceTimeline: ExperienceItem[];
+  educationTimeline: EducationItem[];
+  portfolioCategories: PortfolioCategoryOption[];
+  portfolioProjects: PortfolioProject[];
+  servicesList: ServiceItem[];
+  insightsArticles: InsightArticle[];
 }
 
 export const NAV_ITEMS: NavItem[] = [
@@ -364,18 +408,19 @@ export const EDUCATION_TIMELINE: EducationItem[] = [
   },
 ];
 
-export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
-  "All",
-  "Architecture",
-  "Android & Compose",
-  "IoT / BLE & C++",
-  "Full-Stack & AI",
+export const PORTFOLIO_CATEGORIES: PortfolioCategoryOption[] = [
+  { id: "all", label: "All" },
+  { id: "architecture", label: "Architecture" },
+  { id: "android", label: "Android & Compose" },
+  { id: "iot", label: "IoT / BLE & C++" },
+  { id: "fullstack", label: "Full-Stack & AI" },
 ];
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: "modular-enterprise-platform",
     title: "Enterprise Multi-App Modular Mobile Platform",
+    categoryId: "architecture",
     category: "Architecture",
     clientContext: "Enterprise Consulting (TCS / Capgemini)",
     year: "2022 – Present",
@@ -410,6 +455,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: "zero-trust-mobile-security",
     title: "Jetpack Security & Encrypted Persistence Module",
+    categoryId: "android",
     category: "Android & Compose",
     clientContext: "Enterprise Mobile Security Initiative",
     year: "2023 – 2025",
@@ -444,6 +490,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: "optimizely-experimentation-engine",
     title: "Optimizely A/B Experimentation & Resilience Core",
+    categoryId: "architecture",
     category: "Architecture",
     clientContext: "High-Scale Consumer & Enterprise Android",
     year: "2023 – 2026",
@@ -478,6 +525,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: "ble-companion-native-cpp",
     title: "BLE Connected Device Companion & Native C++ Bridge",
+    categoryId: "iot",
     category: "IoT / BLE & C++",
     clientContext: "Connected Hardware Platform (Twilight IT)",
     year: "2018 – 2021",
@@ -512,6 +560,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: "offline-first-mvvm-sqlite",
     title: "High-Throughput MVVM Field App & SQLite Engine",
+    categoryId: "android",
     category: "Android & Compose",
     clientContext: "Enterprise Field Mobility (Ivy Mobility)",
     year: "2021 – 2022",
@@ -546,6 +595,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: "fullstack-node-ai-workflows",
     title: "Android Full-Stack Services & Agentic AI Dev Workflows",
+    categoryId: "fullstack",
     category: "Full-Stack & AI",
     clientContext: "End-to-End Mobile + Cloud & Modern AI Engineering",
     year: "2016 – Present",
@@ -760,3 +810,23 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
     ],
   },
 ];
+
+export const ENGLISH_PORTFOLIO_CONTENT: PortfolioContent = {
+  navItems: NAV_ITEMS,
+  profile: PROFILE,
+  skillBars: SKILL_BARS,
+  competencyRings: COMPETENCY_RINGS,
+  skillCategories: SKILL_CATEGORIES,
+  experienceTimeline: EXPERIENCE_TIMELINE,
+  educationTimeline: EDUCATION_TIMELINE,
+  portfolioCategories: PORTFOLIO_CATEGORIES,
+  portfolioProjects: PORTFOLIO_PROJECTS,
+  servicesList: SERVICES_LIST,
+  insightsArticles: INSIGHTS_ARTICLES,
+};
+
+export function getPortfolioContent(language: Language): PortfolioContent {
+  return language === "fr"
+    ? FRENCH_PORTFOLIO_CONTENT
+    : ENGLISH_PORTFOLIO_CONTENT;
+}
