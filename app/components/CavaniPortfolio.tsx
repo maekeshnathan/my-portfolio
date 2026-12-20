@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { NAV_ITEMS, PROFILE, SectionId } from "../data/portfolioData";
+import { NAV_ITEMS, SectionId } from "../data/portfolioData";
+import { LanguageProvider, useLanguage } from "../i18n/LanguageContext";
 import AboutSection from "./AboutSection";
 import ContactSection from "./ContactSection";
 import Footer from "./Footer";
@@ -20,7 +21,9 @@ function parseHashSection(): SectionId {
   return VALID_SECTIONS.has(raw) ? raw : "home";
 }
 
-export default function CavaniPortfolio() {
+function CavaniPortfolioContent() {
+  const { t, content } = useLanguage();
+  const profile = content.profile;
   const [activeSection, setActiveSection] = useState<SectionId>("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const rightPaneRef = useRef<HTMLDivElement>(null);
@@ -66,7 +69,7 @@ export default function CavaniPortfolio() {
         >
           <Image
             src="/images/architect-hero.jpg"
-            alt={`${PROFILE.fullName} — Mobile Solutions Architect`}
+            alt={`${profile.fullName} — ${t.header.brandSubtitle}`}
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 40vw"
@@ -78,13 +81,13 @@ export default function CavaniPortfolio() {
           <div className="absolute bottom-5 left-5 right-5 sm:bottom-8 sm:left-8 sm:right-8 text-white">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 backdrop-blur-xs border border-white/20 text-[10px] font-heading uppercase tracking-[0.22em] mb-3">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              <span>Available for Architecture Leadership</span>
+              <span>{t.hero.availabilityBadge}</span>
             </div>
             <p className="font-heading text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-white/90">
-              {PROFILE.tagline}
+              {profile.tagline}
             </p>
             <p className="text-[11px] sm:text-xs text-white/65 mt-1">
-              Kotlin · Jetpack Compose · Clean/MVI · Node.js · AWS · Agentic AI
+              {t.hero.stackLine}
             </p>
           </div>
         </div>
@@ -109,5 +112,13 @@ export default function CavaniPortfolio() {
 
       <Footer onSelectSection={handleSelectSection} />
     </div>
+  );
+}
+
+export default function CavaniPortfolio() {
+  return (
+    <LanguageProvider>
+      <CavaniPortfolioContent />
+    </LanguageProvider>
   );
 }
